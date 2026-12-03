@@ -3,13 +3,7 @@
 import { motion } from "framer-motion";
 import Link from "next/link";
 import SectionLabel from "./SectionLabel";
-
-const stats = [
-  { value: "+۴۰", label: "پروژه تحویل شده" },
-  { value: "+۱M", label: "بازدید ماهانه مشتریان" },
-  { value: "۹", label: "صنعت مختلف" },
-  { value: "۷ سال", label: "فعالیت مستمر" },
-];
+import { PUBLIC_TRACK_RECORD } from "@/lib/site-stats";
 
 export default function About() {
   return (
@@ -18,7 +12,7 @@ export default function About() {
       className="scroll-mt-20 border-t border-border bg-background px-5 py-24 sm:px-8 md:px-12 lg:px-16 xl:px-24 w-full"
     >
       <div className="mx-auto w-full">
-        <SectionLabel number="۰۵" title="درباره ما" />
+        <SectionLabel number="۰۱" title="درباره ما" />
 
         <div className="grid md:grid-cols-2 gap-14 items-center mt-4">
           <div>
@@ -62,19 +56,18 @@ export default function About() {
             </motion.div>
           </div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map((stat, i) => (
+          <div className="grid gap-4">
+            {PUBLIC_TRACK_RECORD.map((stat, i) => (
               <motion.div
-                key={stat.label}
+                key={stat}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
                 className="rounded-xl border border-border bg-card p-6 text-center"
               >
-                <div className="text-3xl font-semibold mb-1 text-center">{stat.value}</div>
-                <div className="text-caption text-muted-foreground text-center">
-                  {stat.label}
+                <div className="text-xl md:text-2xl font-bold leading-persian-tight text-center text-no-justify">
+                  {stat}
                 </div>
               </motion.div>
             ))}

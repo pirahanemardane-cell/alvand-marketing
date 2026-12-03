@@ -1,5 +1,8 @@
 import { mediaUrl } from "@/lib/media";
 
+/** Public LinkedIn company page. Do not edit the LinkedIn profile from the site. */
+export const LINKEDIN_URL = "https://www.linkedin.com/company/alvandmarketing";
+
 /**
  * Organization / contact facts — ONLY from project source (contact page, footer).
  * Do not invent street address; contact page has city only (تهران).
@@ -12,7 +15,7 @@ export const SITE_ORG = {
   logoPath: "/icon.png",
   email: "info@alvandmarketing.ir",
   telephones: ["+982186095954", "+989921863063"] as const,
-  sameAs: ["https://t.me/alvandmarketing"] as const,
+  sameAs: ["https://t.me/alvandmarketing", LINKEDIN_URL] as const,
   addressLocality: "تهران",
   addressCountry: "IR",
   authorName: "امیر شادکام نژاد",

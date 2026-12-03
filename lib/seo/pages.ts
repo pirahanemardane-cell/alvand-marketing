@@ -18,20 +18,65 @@ export type SeoPageRow = {
   canonical_url: string | null;
 };
 
+/** Homepage title/description. Names the brand and the three lead services. */
+export const HOME_PAGE_COPY = {
+  title: "الوند مارکتینگ | طراحی سایت، سئو و هوش مصنوعی",
+  description:
+    "الوند مارکتینگ: طراحی سایت، سئو و هوش مصنوعی برای رشد فروش. کنار شما می‌مانیم تا بازدید به تماس و فروش برسد، نه فقط به گزارش.",
+} as const;
+
+/**
+ * /services meta. Includes هوش مصنوعی alongside the other lead services
+ * without listing the full catalog.
+ */
+export const SERVICES_META_DESCRIPTION =
+  "خدمات دیجیتال مارکتینگ الوند مارکتینگ: طراحی سایت، سئو، هوش مصنوعی، محتوا و تبلیغات. خدمت مناسب را در مشاوره رایگان مشخص کنید.";
+
+const STALE_HOME_TITLES = new Set([
+  "الوند مارکتینگ | آژانس دیجیتال مارکتینگ",
+  "الوند مارکتینگ",
+]);
+
+const STALE_HOME_DESCRIPTIONS = new Set([
+  "الوند مارکتینگ — مثل کوه پشتتیم. آژانس دیجیتال مارکتینگ با استراتژی‌های پایدار و نتایج واقعی.",
+]);
+
+/**
+ * Keep a custom CMS title, but replace the pre-rewrite homepage defaults
+ * that named neither طراحی سایت، سئو nor هوش مصنوعی.
+ */
+export function resolveHomeMeta(title: string, description: string) {
+  return {
+    title: !title || STALE_HOME_TITLES.has(title) ? HOME_PAGE_COPY.title : title,
+    description:
+      !description || STALE_HOME_DESCRIPTIONS.has(description)
+        ? HOME_PAGE_COPY.description
+        : description,
+  };
+}
+
+/** Replace the known /services description that lists services and omits AI. */
+export function withLeadServicesDescription(description: string): string {
+  if (!description) return SERVICES_META_DESCRIPTION;
+  if (description.includes("هوش مصنوعی")) return description;
+  if (description.includes("طراحی سایت، سئو، محتوا")) {
+    return SERVICES_META_DESCRIPTION;
+  }
+  return description;
+}
+
 const FALLBACKS: Record<
   string,
   { title: string; description: string }
 > = {
   home: {
-    title: "الوند مارکتینگ | آژانس دیجیتال مارکتینگ",
-    description:
-      "الوند مارکتینگ — مثل کوه پشتتیم. آژانس دیجیتال مارکتینگ با استراتژی‌های پایدار و نتایج واقعی.",
+    title: HOME_PAGE_COPY.title,
+    description: HOME_PAGE_COPY.description,
   },
   services: {
     title:
       "خدمات دیجیتال مارکتینگ؛ انتخاب خدمت مناسب | الوند مارکتینگ",
-    description:
-      "خدمات دیجیتال مارکتینگ الوند: طراحی سایت، سئو، محتوا، تبلیغات و شبکه‌های اجتماعی. خدمت مناسب را در مشاوره رایگان مشخص کنید.",
+    description: SERVICES_META_DESCRIPTION,
   },
   blog: {
     title: "بلاگ | الوند مارکتینگ",

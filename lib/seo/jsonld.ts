@@ -11,6 +11,31 @@ export function organizationJsonLd() {
   return organizationNode();
 }
 
+function websiteNode() {
+  return {
+    "@type": "WebSite",
+    "@id": "https://alvandmarketing.ir/#website",
+    url: absoluteUrl("/"),
+    name: SITE_ORG.name,
+    inLanguage: "fa-IR",
+    publisher: { "@id": "https://alvandmarketing.ir/#organization" },
+  };
+}
+
+/** Homepage — Organization + WebSite, plus FAQ when answers are passed through. */
+export function homeJsonLd(faq: { q: string; a: string }[]) {
+  const pageUrl = absoluteUrl("/");
+  const faqNode = faqPageNode(pageUrl, faq);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      organizationJsonLd(),
+      websiteNode(),
+      ...(faqNode ? [faqNode] : []),
+    ],
+  };
+}
+
 export function breadcrumbJsonLd(
   items: { name: string; path: string }[]
 ) {
@@ -85,14 +110,7 @@ export function servicesHubJsonLd(
         ]),
         "@id": `${pageUrl}#breadcrumb`,
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://alvandmarketing.ir/#website",
-        url: absoluteUrl("/"),
-        name: "الوند مارکتینگ",
-        inLanguage: "fa-IR",
-        publisher: { "@id": "https://alvandmarketing.ir/#organization" },
-      },
+      websiteNode(),
       ...(faq ? [faq] : []),
     ],
   };
@@ -141,14 +159,7 @@ export function blogArticleJsonLd(
         ...breadcrumbJsonLd(crumbs),
         "@id": `${pageUrl}#breadcrumb`,
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://alvandmarketing.ir/#website",
-        url: absoluteUrl("/"),
-        name: "الوند مارکتینگ",
-        inLanguage: "fa-IR",
-        publisher: { "@id": "https://alvandmarketing.ir/#organization" },
-      },
+      websiteNode(),
     ],
   };
 }
@@ -195,14 +206,7 @@ export function servicePdpJsonLd(
         ...breadcrumbJsonLd(crumbs),
         "@id": `${pageUrl}#breadcrumb`,
       },
-      {
-        "@type": "WebSite",
-        "@id": "https://alvandmarketing.ir/#website",
-        url: absoluteUrl("/"),
-        name: "الوند مارکتینگ",
-        inLanguage: "fa-IR",
-        publisher: { "@id": "https://alvandmarketing.ir/#organization" },
-      },
+      websiteNode(),
       ...(faq ? [faq] : []),
     ],
   };
