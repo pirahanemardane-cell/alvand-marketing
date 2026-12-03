@@ -19,7 +19,7 @@ import {
   getServiceImages,
   serviceImageSrc,
 } from "@/lib/service-images";
-import { metadataForPageKey } from "@/lib/seo/pages";
+import { metadataForPageKey, withLeadServicesDescription } from "@/lib/seo/pages";
 import { servicesHubJsonLd } from "@/lib/seo/jsonld";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -41,17 +41,18 @@ export async function generateMetadata(): Promise<Metadata> {
     (typeof meta.title === "string" && meta.title) ||
     servicesOverview.seoTitle ||
     "";
+  const description = withLeadServicesDescription(
+    (typeof meta.description === "string" && meta.description) ||
+      servicesOverview.seoDescription ||
+      ""
+  );
   if (titleStr) meta.title = { absolute: titleStr };
-  if (!meta.description && servicesOverview.seoDescription) {
-    meta.description = servicesOverview.seoDescription;
-  }
+  meta.description = description;
   if (meta.openGraph && typeof meta.openGraph === "object") {
     meta.openGraph = {
       ...meta.openGraph,
       title: titleStr,
-      description:
-        (typeof meta.description === "string" && meta.description) ||
-        servicesOverview.seoDescription,
+      description,
     };
   }
   const hub = getHubImages();

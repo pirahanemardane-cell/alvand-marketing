@@ -1,9 +1,9 @@
 /** Homepage section ids mirrored by Navbar hash links (`/#process`, …). */
 export const HOME_SECTION_IDS = [
-  "process",
+  "results",
   "cases",
+  "process",
   "pricing",
-  "about",
   "faq",
 ] as const;
 

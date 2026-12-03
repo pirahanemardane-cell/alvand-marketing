@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { mediaUrl } from "@/lib/media";
 import { isNavItemActive } from "@/lib/nav-active";
+import { LINKEDIN_URL } from "@/lib/seo/organization";
 import { serviceHref, servicesOverview } from "@/lib/services";
 
 const logoSrc = mediaUrl("ALVAND-bg.webp");
@@ -120,6 +121,11 @@ export default function Footer() {
                   مشاوره رایگان
                 </FooterLink>
               </li>
+              <li>
+                <a href="mailto:jobs@alvandmarketing.ir" className={footerLinkIdle}>
+                  ارسال رزومه
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -134,6 +140,11 @@ export default function Footer() {
               <li>
                 <a href="https://t.me/alvandmarketing" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
                   تلگرام
+                </a>
+              </li>
+              <li>
+                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">
+                  لینکدین
                 </a>
               </li>
               <li>

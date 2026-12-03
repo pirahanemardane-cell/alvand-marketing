@@ -40,7 +40,7 @@ export default function Team() {
       <div className="mx-auto w-full">
         <div className="grid md:grid-cols-[240px_1fr] gap-10">
           <div>
-            <SectionLabel number="۰۶" title="تیم" />
+            <SectionLabel number="۰۲" title="تیم" />
             <p className="text-caption text-muted-foreground leading-persian">
               آدم‌هایی که پشت شعار «مثل کوه پشتتیم» ایستاده‌اند.
             </p>

@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import InkRidges from "@/components/ui/ink-ridges";
 import { useTheme } from "./ThemeProvider";
 
@@ -50,22 +49,19 @@ export default function Hero() {
           الوند مارکتینگ
         </p>
 
-        <h1 className="w-full max-w-full px-1 text-display break-words text-center text-no-justify font-heavy">
+        <p className="mb-4 text-xl sm:text-2xl font-bold leading-persian-tight text-center text-no-justify">
           مثل کوه پشتتیم
-        </h1>
-
-        <p className="mt-8 text-body text-muted-foreground">
-          وقتی سایت دارید ولی فروش نمی‌آید، یا تبلیغات خرج می‌شود ولی نتیجه
-          نمی‌دهد، ما همان تیمی هستیم که کنار شما می‌ماند و کار را تا رسیدن به
-          نتیجه جلو می‌برد.
         </p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.15 }}
-          className="mt-10 flex flex-col sm:flex-row items-center gap-3"
-        >
+        <h1 className="w-full max-w-4xl px-1 text-display break-words text-center text-no-justify font-heavy">
+          طراحی سایت، سئو و هوش مصنوعی برای رشد فروش
+        </h1>
+
+        <p className="mt-8 max-w-2xl text-body text-muted-foreground text-center text-no-justify">
+          کنار شما می‌مانیم تا بازدید به تماس و فروش برسد، نه فقط به گزارش.
+        </p>
+
+        <div className="mt-10 flex flex-col sm:flex-row items-center gap-3">
           <a
             href="/contact"
             className="inline-flex items-center justify-center rounded-full bg-accent px-7 py-3 text-sm font-bold text-accent-foreground transition-opacity hover:opacity-90"
@@ -73,16 +69,16 @@ export default function Hero() {
             مشاوره رایگان
           </a>
           <a
-            href="#process"
+            href="#results"
             className={
               isMorning
                 ? "inline-flex items-center justify-center rounded-full border border-black/10 bg-white px-7 py-3 text-sm font-bold text-[#18181b] transition-colors hover:bg-white/90"
                 : "inline-flex items-center justify-center rounded-full border border-border px-7 py-3 text-sm font-bold transition-colors hover:bg-white/5"
             }
           >
-            چطور کار می‌کنیم؟
+            نتایج واقعی
           </a>
-        </motion.div>
+        </div>
       </div>
     </InkRidges>
   );
